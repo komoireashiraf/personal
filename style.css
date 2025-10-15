@@ -1,0 +1,202 @@
+:root {
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --muted: #6b7280;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --pink-400: #f472b6;
+  --blue-600: #2563eb;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  overflow: hidden; /* Prevent page scrolling */
+}
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Layout */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 32px 16px;       /* Slightly tighter to fit everything */
+  overflow: hidden;         /* Hide any accidental overflow inside hero */
+}
+.hero-inner {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  padding-top: 20px;
+}
+
+/* Avatar */
+.avatar {
+  width: 96px;
+  height: 96px;
+  margin: 6px auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-500), var(--pink-400));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 44px;
+}
+
+/* Top microcopy */
+.location {
+  margin: 2px 0 18px;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Titles */
+.title { 
+  margin: 0 0 8px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.title-xl {
+  /* Make 'Software Engineer' slightly smaller than the lines below */
+  font-size: clamp(28px, 5vw, 52px);
+}
+.title-lg {
+  /* Keep the lines below larger */
+  font-size: clamp(32px, 6vw, 60px);
+}
+
+/* Blue underline accent under “Software Engineer” */
+.headline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+.headline::after {
+  /* Remove the blue underline */
+  content: none;
+  display: none;
+}
+
+/* Gradient text utility */
+/* Accent color (Inter Medium) for specified words */
+.gradient {
+  color: #B300FF;
+  font-weight: 500; /* Inter Medium */
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: initial;
+}
+.background: linear-gradient(90deg, var(--purple-500), var(--pink-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Intro line */
+.intro {
+  margin: 16px 0 6px;
+  font-size: 18px;
+  color: #1f2937;
+}
+
+/* CTA Row */
+.cta-row {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Download button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--purple-500);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+}
+.btn:hover { background: var(--purple-600); transform: translateY(-1px); }
+
+/* Social circular buttons */
+.socials { display: inline-flex; gap: 10px; }
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid var(--purple-500);
+  color: var(--purple-500);
+  background: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.icon-btn:hover { background: var(--purple-500); color: #fff; transform: translateY(-2px); }
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Floating chat button */
+.chat-fab {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 2px solid var(--purple-500);
+  background: #fff;
+  color: var(--purple-500);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.chat-fab:hover { background: var(--purple-500); color: #fff; transform: translateY(-2px); }
+
+/* Responsiveness polish */
+@media (max-width: 520px) {
+  .intro { font-size: 16px; }
+  .btn { padding: 11px 16px; }
+  .icon-btn { width: 42px; height: 42px; }
+}
+
+/* Ensure the photo fills the circle cleanly */
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-height: 700px) {
+  .hero { padding: 16px 12px; }
+  .footer { margin-top: 24px; }
+}
